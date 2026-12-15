@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import { socials } from "../data/socials";
+import { education } from "../data/education";
 
 const {
   title = "Muhammad Raza Khalid Saleemi",
@@ -12,17 +13,58 @@ const {
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL("/og.png", Astro.site).href;
 
-const person = {
+const siteUrl = Astro.site?.href;
+const personId = `${siteUrl}#person`;
+
+const structuredData = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Muhammad Raza Khalid Saleemi",
-  alternateName: "Raza Saleemi",
-  jobTitle: "Principal Engineer",
-  worksFor: { "@type": "Organization", name: "Baraqi" },
-  address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
-  url: Astro.site?.href,
-  image: new URL("/images/hero/headshot.jpg", Astro.site).href,
-  sameAs: [socials.github, socials.linkedin],
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}#website`,
+      url: siteUrl,
+      name: "Raza Saleemi",
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: "Muhammad Raza Khalid Saleemi",
+      alternateName: "Raza Saleemi",
+      jobTitle: "Principal Engineer",
+      worksFor: { "@type": "Organization", name: "Baraqi" },
+      address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+      url: siteUrl,
+      image: new URL("/images/hero/headshot.jpg", Astro.site).href,
+      sameAs: [socials.github, socials.linkedin],
+      knowsAbout: [
+        "Backend architecture",
+        "Machine learning",
+        "On-device AI",
+        "IoT",
+        "Engineering leadership",
+      ],
+      // Full names so search engines can match them; education.ts holds the display label.
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Center for Advanced Studies in Engineering",
+          alternateName: "CASE",
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "University of Engineering and Technology, Taxila",
+          alternateName: "UET Taxila",
+        },
+      ],
+      hasCredential: education.map((e) => ({
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "degree",
+        name: e.degree,
+      })),
+    },
+  ],
 };
 ---
 
@@ -36,16 +78,24 @@ const person = {
         var t = null;
         try { t = localStorage.getItem("portfolio-theme"); } catch (e) {}
         if (t !== "light" && t !== "dark") {
-          t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          t = "dark";
         }
         d.classList.add("js");
         if (t === "light") d.classList.add("light");
       })();
     </script>
+    <!-- Must follow the theme script: it reads the saved theme set there. -->
+    <meta name="theme-color" content="#0a0a0c" />
+    <script is:inline>
+      if (document.documentElement.classList.contains("light")) {
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", "#fafafa");
+      }
+    </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="author" content="Muhammad Raza Khalid Saleemi" />
+    <meta property="og:site_name" content="Raza Saleemi" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -58,8 +108,12 @@ const person = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Muhammad Raza Khalid Saleemi, Principal Engineer" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <title>{title}</title>
   </head>
   <body>

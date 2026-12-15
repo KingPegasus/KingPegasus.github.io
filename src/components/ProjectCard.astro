@@ -5,7 +5,7 @@ const { project, extra = false } = Astro.props;
 <article class:list={["glass", "project-card", { "project-extra": extra }]}>
   {project.data.image && (
     <div class:list={["project-image-wrap", { "tone-dark": project.data.imageTone === "dark" }]}>
-      <img src={project.data.image} alt={`${project.data.title} screenshot`} class="project-image" loading="lazy" decoding="async" />
+      <img src={project.data.image} alt={project.data.imageAlt ?? `${project.data.title} logo`} class="project-image" loading="lazy" decoding="async" />
     </div>
   )}
   <h3 class="project-title">{project.data.title}</h3>
