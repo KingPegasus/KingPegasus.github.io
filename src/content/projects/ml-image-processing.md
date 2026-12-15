@@ -3,7 +3,8 @@ title: "ML Image Processing"
 summary: "ML-powered image processing application for automated visual analysis and production use."
 tags: ["Python", "FastAPI", "Machine Learning"]
 url: "https://rareos.com"
-image: "/images/projects/rareos.png"
+image: "/images/projects/rareos.webp"
+imageAlt: "rareOS logo"
 featured: true
 order: 4
 ---
