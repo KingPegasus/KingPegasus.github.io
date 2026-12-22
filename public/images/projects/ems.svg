@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="528" height="232" viewBox="0 0 528 232" role="img" aria-labelledby="ems-title">
+  <title id="ems-title">Energy management system: genset, solar and battery feed a hybrid inverter that powers the load, controlled by an EMS</title>
+  <!-- Control links -->
+  <g fill="none" stroke="#52525b" stroke-width="3" stroke-dasharray="7 6">
+    <path d="M194 30H126"/><path d="M334 30H402"/><path d="M264 62V112"/>
+  </g>
+
+  <!-- Power flow -->
+  <g fill="none" stroke-width="6" stroke-linejoin="round">
+    <path d="M126 78H141V144H161" stroke="#2563eb"/>
+    <path d="M402 78H387V144H367" stroke="#d97706"/>
+    <path d="M139 190H161" stroke="#16a34a"/>
+    <path d="M354 190H389" stroke="#dc2626"/>
+  </g>
+  <!-- Arrowheads as plain shapes: older browsers can't flip SVG markers -->
+  <path d="M150.8 133.8L171.2 144L150.8 154.2Z" fill="#2563eb"/>
+  <path d="M377.2 133.8L356.8 144L377.2 154.2Z" fill="#d97706"/>
+  <path d="M149.2 179.8L128.8 190L149.2 200.2ZM150.8 179.8L171.2 190L150.8 200.2Z" fill="#16a34a"/>
+  <path d="M378.8 179.8L399.2 190L378.8 200.2Z" fill="#dc2626"/>
+
+  <!-- Equipment -->
+  <g fill="#fff" stroke-width="3">
+    <rect x="4" y="4" width="122" height="102" rx="12" stroke="#2563eb"/>
+    <rect x="402" y="4" width="122" height="102" rx="12" stroke="#d97706"/>
+    <rect x="4" y="126" width="122" height="102" rx="12" stroke="#16a34a"/>
+    <rect x="402" y="126" width="122" height="102" rx="12" stroke="#dc2626"/>
+    <rect x="174" y="114" width="180" height="114" rx="12" stroke="#18181b"/>
+  </g>
+  <rect x="194" y="4" width="140" height="56" rx="12" fill="#18181b"/>
+
+  <!-- EMS screen -->
+  <rect x="208" y="15" width="44" height="30" rx="4" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M215 37L224 28L232 33L244 22" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M222 51H238" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Genset -->
+  <g fill="#2563eb">
+    <rect x="30" y="28" width="70" height="36" rx="5"/><rect x="36" y="64" width="12" height="6"/><rect x="82" y="64" width="12" height="6"/><path d="M80 28V17H92V28Z"/>
+  </g>
+  <path d="M68 31L54 48H64L60 61L76 43H66Z" fill="#fff"/>
+
+  <!-- Solar -->
+  <circle cx="494" cy="25" r="9" fill="#f59e0b"/>
+  <path d="M434 28H482L496 70H420Z" fill="#1e3a8a"/>
+  <path d="M430 42H487M425 56H491M450 28L445 70M466 28L471 70" stroke="#fff" stroke-width="2.5"/>
+
+  <!-- Battery -->
+  <rect x="26" y="148" width="70" height="40" rx="6" fill="none" stroke="#16a34a" stroke-width="5"/>
+  <rect x="98" y="160" width="8" height="16" rx="2" fill="#16a34a"/>
+  <path d="M36 157H46V179H36ZM51 157H61V179H51ZM66 157H76V179H66Z" fill="#16a34a"/>
+
+  <!-- Factory load -->
+  <path d="M428 192V160L450 172V160L472 172V140H484V160H498V192Z" fill="#dc2626"/>
+  <path d="M438 178H446V185H438ZM456 178H464V185H456ZM474 178H482V185H474Z" fill="#fff"/>
+
+  <!-- Hybrid inverter: DC in, AC out -->
+  <rect x="222" y="128" width="84" height="56" rx="8" fill="#18181b"/>
+  <path d="M232 148H254M232 156H254" stroke="#fff" stroke-width="3.5"/>
+  <path d="M258 172L272 140" stroke="#a1a1aa" stroke-width="2.5"/>
+  <path d="M275 156C279 144 283 144 286 156S293 168 297 156" fill="none" stroke="#4ade80" stroke-width="3.5" stroke-linecap="round"/>
+
+  <g font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#18181b">
+    <text x="65" y="94">Genset</text>
+    <text x="463" y="94">Solar</text>
+    <text x="65" y="216">Battery</text>
+    <text x="463" y="216">Load</text>
+    <text x="264" y="213">Hybrid inverter</text>
+    <text x="292" y="41" font-size="25" fill="#fff">EMS</text>
+  </g>
+</svg>

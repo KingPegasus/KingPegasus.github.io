@@ -8,6 +8,8 @@
 
 :root {
   --accent: #3b82f6;
+  /* Fill behind white text; --accent is too light for that on the dark theme. */
+  --accent-fill: #2563eb;
   --accent-glow: rgba(59, 130, 246, 0.35);
   --surface: rgba(255, 255, 255, 0.04);
   --surface-hover: rgba(255, 255, 255, 0.08);
@@ -86,7 +88,7 @@ body {
   z-index: 100;
   padding: 0.7rem 1rem;
   border-radius: 10px;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   font-weight: 600;
 }
@@ -181,7 +183,7 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
 }
 

@@ -6,8 +6,8 @@ import { socials } from "../data/socials";
 import { education } from "../data/education";
 
 const {
-  title = "Muhammad Raza Khalid Saleemi",
-  description = "Principal Engineer with 10+ years building scalable backends, ML systems, and engineering teams. Portfolio spanning GovTech, IoT, and SaaS.",
+  title = "Raza Saleemi | Principal Engineer, Industrial IoT & ML",
+  description = "Principal Engineer with 12 years' experience building cloud backends, industrial IoT systems and ML products, and leading the teams behind them.",
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -28,21 +28,37 @@ const structuredData = {
       publisher: { "@id": personId },
     },
     {
+      "@type": "ProfilePage",
+      "@id": `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: "en",
+      isPartOf: { "@id": `${siteUrl}#website` },
+      mainEntity: { "@id": personId },
+    },
+    {
       "@type": "Person",
       "@id": personId,
       name: "Muhammad Raza Khalid Saleemi",
       alternateName: "Raza Saleemi",
       jobTitle: "Principal Engineer",
+      description,
       worksFor: { "@type": "Organization", name: "Baraqi" },
       address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
       url: siteUrl,
       image: new URL("/images/hero/headshot.jpg", Astro.site).href,
       sameAs: [socials.github, socials.linkedin],
       knowsAbout: [
-        "Backend architecture",
+        "Cloud backend architecture",
+        "Industrial IoT",
+        "Modbus",
+        "MQTT",
+        "AWS IoT Core",
+        "Embedded Linux",
         "Machine learning",
+        "LLMs",
         "On-device AI",
-        "IoT",
         "Engineering leadership",
       ],
       // Full names so search engines can match them; education.ts holds the display label.
@@ -103,12 +119,12 @@ const structuredData = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Muhammad Raza Khalid Saleemi, Principal Engineer" />
+    <meta property="og:image:alt" content="Muhammad Raza Khalid Saleemi, Principal Engineer. Cloud, Industrial IoT and ML, Engineering Leadership" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Muhammad Raza Khalid Saleemi, Principal Engineer" />
+    <meta name="twitter:image:alt" content="Muhammad Raza Khalid Saleemi, Principal Engineer. Cloud, Industrial IoT and ML, Engineering Leadership" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -138,7 +154,8 @@ const structuredData = {
               }
             });
           },
-          { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+          // Not a ratio: a block much taller than the screen (high zoom) would never reach it.
+          { threshold: 0, rootMargin: "0px 0px -40px 0px" }
         );
         fadeEls.forEach((el) => observer.observe(el));
       }

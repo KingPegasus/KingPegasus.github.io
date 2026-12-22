@@ -4,8 +4,8 @@ summary: "CNN-based face recognition system developed at Technology Spirits, int
 tags: ["CNN", "Computer Vision", "ML", "Technology Spirits"]
 image: "/images/projects/tspirits.webp"
 imageAlt: "Technology Spirits logo"
-url: "https://tspirits.com"
+url: "https://www.tspirits.com"
 featured: true
-order: 8
+order: 7
 ---
 Implemented using CNN developed at Technology Spirits.
