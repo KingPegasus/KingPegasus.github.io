@@ -1,10 +1,10 @@
 ---
 title: "MTronic"
-summary: "Led the software team delivering the application stack for IoT-based home automation products."
-tags: ["Python", "C#", ".NET", "AWS", "Leadership"]
+summary: "Led a 12-person team across embedded, hardware, web, mobile, design and QA, building IoT home-automation products with CI/CD and signed over-the-air updates."
+tags: ["Python", "C#", ".NET", "AWS", "AWS IoT", "Leadership"]
 url: "https://mtronic.pk"
 image: "/images/projects/mtronic-logo.svg"
 featured: true
-order: 5
+order: 3
 ---
-Drove software architecture, team execution, and product delivery from prototype through production.
+Led a 12-person team across embedded, hardware, web, mobile, design and QA, building IoT home-automation products with CI/CD and signed over-the-air updates.

@@ -13,13 +13,28 @@ import { experience } from "../data/experience";
         <div class="timeline-item">
           <div class="timeline-dot" />
           <div class="timeline-content glass">
-            <div class="timeline-header">
-              <div>
+            {job.roles ? (
+              <Fragment>
                 <h3 class="timeline-company">{job.company}</h3>
-                <p class="timeline-role">{job.role}</p>
+                <div class="timeline-roles">
+                  {job.roles.map((r) => (
+                    <div class="timeline-role-row">
+                      <p class="timeline-role">{r.title}</p>
+                      <span class="timeline-period">{r.period}</span>
+                    </div>
+                  ))}
+                </div>
+              </Fragment>
+            ) : (
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-company">{job.company}</h3>
+                  <p class="timeline-role">{job.role}</p>
+                </div>
+                <span class="timeline-period">{job.period}</span>
               </div>
-              <span class="timeline-period">{job.period}</span>
-            </div>
+            )}
+            {job.note && <p class="timeline-note">{job.note}</p>}
             <ul class="timeline-highlights">
               {job.highlights.map((h) => <li>{h}</li>)}
             </ul>
@@ -66,6 +81,21 @@ import { experience } from "../data/experience";
   .timeline-content {
     padding: 1.3rem 1.4rem;
   }
+  .timeline-roles {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.6rem;
+  }
+  .timeline-role-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    flex-wrap: wrap;
+  }
+  .timeline-role-row .timeline-role {
+    margin-top: 0;
+  }
   .timeline-header {
     display: flex;
     justify-content: space-between;
@@ -73,6 +103,12 @@ import { experience } from "../data/experience";
     gap: 1rem;
     margin-bottom: 0.6rem;
     flex-wrap: wrap;
+  }
+  .timeline-note {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 0.5rem;
   }
   .timeline-company {
     font-size: 1.05rem;
@@ -110,6 +146,9 @@ import { experience } from "../data/experience";
     font-weight: 700;
   }
   @media (max-width: 768px) {
+    .timeline-roles {
+      gap: 0.6rem;
+    }
     .timeline {
       padding-left: 1.35rem;
     }
@@ -129,6 +168,10 @@ import { experience } from "../data/experience";
       flex-direction: column;
       align-items: flex-start;
       gap: 0.35rem;
+    }
+    .timeline-role-row {
+      flex-direction: column;
+      gap: 0.1rem;
     }
     .timeline-period {
       white-space: normal;

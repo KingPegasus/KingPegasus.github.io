@@ -1,11 +1,11 @@
 ---
 title: "XrayRadar"
-summary: "Error-tracking platform that stays out of your way — low-noise monitoring, rich debugging context, and privacy-first defaults for modern applications."
+summary: "An error-tracking product I created as a lightweight alternative to Sentry, with an open-source server and Python, JavaScript and Android SDKs."
 tags: ["Error Tracking", "Observability", "SaaS", "Developer Tools"]
 url: "https://xrayradar.com"
 image: "/images/projects/xrayradar.svg"
 imageTone: "dark"
 featured: true
-order: 3
+order: 4
 ---
-Built and shipped XrayRadar, an error-tracking product designed to stay out of developers' way. Delivers low-noise monitoring, rich context for debugging, and privacy-first defaults while surfacing actionable exception data.
+An error-tracking product I created as a lightweight alternative to Sentry, with an open-source server and Python, JavaScript and Android SDKs.

@@ -5,6 +5,6 @@ tags: ["Android", "On-device AI", "Open Source", "Privacy"]
 url: "https://offlinemate.com/"
 image: "/images/projects/offlinemate.webp"
 featured: true
-order: 2
+order: 6
 ---
 Built OfflineMate, an open-source Android assistant that runs inference and personal context on the device. Tiered quantized models, local RAG over notes, allow-listed device tools, and explicit network use keep everyday chat private while staying useful offline.

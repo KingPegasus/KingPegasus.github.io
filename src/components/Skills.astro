@@ -28,6 +28,20 @@ import { skills } from "../data/skills";
     </div>
 
     <div class="skills-group fade-in">
+      <h3 class="skills-tier-label">Industrial & IoT</h3>
+      <div class="skills-row">
+        {skills.industrial.map((s) => <span class="chip">{s}</span>)}
+      </div>
+    </div>
+
+    <div class="skills-group fade-in">
+      <h3 class="skills-tier-label">Delivery & Observability</h3>
+      <div class="skills-row">
+        {skills.delivery.map((s) => <span class="chip">{s}</span>)}
+      </div>
+    </div>
+
+    <div class="skills-group fade-in">
       <h3 class="skills-tier-label">Leadership & Process</h3>
       <div class="skills-row">
         {skills.leadership.map((s) => <span class="chip">{s}</span>)}
